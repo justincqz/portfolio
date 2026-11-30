@@ -6,18 +6,20 @@ Personal site for Justin Chong, a technical lead working across backend, platfor
 
 ## Contents
 
-- **Experience** (straight after the introduction): Aival first, then independent contract work, Emotech, Netcraft and Imperial. Each entry carries its span on a shared 2017–2026 track.
+- **Introduction**: name, role, summary and résumé link, with a short facts column (availability, location, education, research).
+- **Experience**: Aival, the most recent and main role.
 - **Work**: Metalynx Scatter (a small interactive re-creation of its 3D view on synthetic data) and Kikan (activity-feed screenshot with a short reading of two issues).
+- **Other experience**: independent contract work, Emotech and Netcraft.
 - **Skills and contact**.
 
-The visual motif is a point on a hairline: the portrait is drawn as a dot field from `portrait.jpg` (canvas at 2x or more, with the blue background keyed out and a greyscale image fallback), sections open with a dotted rule, and the experience tracks use the same dots.
+The visual motif is a point on a hairline: the portrait is drawn as a dot field from `portrait.jpg` (canvas at 2x or more, with the blue background keyed out, skin mid-tones cleared and a greyscale image fallback), and sections, experience entries, the facts column and the Kikan notes open with the same dotted rule.
 - **Résumé**: `assets/Justin_Chong_CV.pdf`.
 
 ## Project structure
 
 - `index.html`: the whole site. Static HTML, CSS and a small inline script; no build step.
 - `assets/fonts/`: self-hosted IBM Plex Sans and Mono (latin subset, SIL Open Font License; see `OFL.txt`).
-- `assets/images/`: portrait and Kikan screenshot (full and a narrow crop for small screens).
+- `assets/images/`: portrait and Kikan feed screenshot (full width, and a narrow version for small screens that keeps the time, issue and state columns).
 - `assets/favicon.svg`, `assets/apple-touch-icon.png`: icons.
 - `planning/`: early design and content notes (not deployed).
 - `.github/workflows/pages.yml`: GitHub Pages deployment.
@@ -36,5 +38,6 @@ The workflow copies only `index.html`, `assets/`, `CNAME` and `.nojekyll` into `
 
 ## Checks before publishing
 
-- Layout at 1440 × 900 and 390 × 844.
+- Layout at 1440 × 900, 390 × 844 and 320 wide, with no horizontal scroll.
+- Scatter: hidden classes stay hidden across colour modes; only Reset clears them.
 - Keyboard navigation, visible focus and reduced motion.

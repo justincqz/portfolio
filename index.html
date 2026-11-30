@@ -150,7 +150,7 @@
     /* Hero */
     .hero .wrap {
       display: grid;
-      grid-template-columns: var(--side) minmax(0, 1fr);
+      grid-template-columns: var(--side) minmax(0, 1fr) 16rem;
       gap: 2rem var(--col-gap);
       align-items: start;
       padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 4.5rem);
@@ -174,7 +174,29 @@
       max-width: 40rem;
       font-size: 1.125rem;
     }
-    .hero .status { margin-top: 0.85rem; color: var(--muted); max-width: 40rem; }
+    .facts {
+      align-self: start;
+      margin-top: 0.4rem;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .facts > div {
+      position: relative;
+      padding: 0.65rem 0 0.8rem;
+      border-top: 1px solid var(--rule);
+    }
+    .facts > div::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--dot) / -2 - 0.5px);
+      left: 0;
+      width: var(--dot);
+      height: var(--dot);
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .facts dt { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.1rem; }
+    .facts dd { margin: 0; color: var(--ink-2); }
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -382,11 +404,22 @@
     }
     .issues .meta { display: block; margin-bottom: 0.15rem; }
 
-    /* Experience: each entry carries its span on a shared 2017–2026 track */
+    /* Experience: entries are separated by the same point-on-a-hairline */
     .job + .job {
+      position: relative;
       margin-top: 2.25rem;
       padding-top: 2.25rem;
       border-top: 1px solid var(--rule);
+    }
+    .job + .job::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--dot) / -2 - 0.5px);
+      left: 0;
+      width: var(--dot);
+      height: var(--dot);
+      border-radius: 50%;
+      background: var(--ink);
     }
     .job-head {
       display: flex;
@@ -397,64 +430,6 @@
     }
     .job h3 { font-size: 1.1875rem; }
     .job h3 span { font-weight: 400; color: var(--ink-2); }
-    .when {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-      white-space: nowrap;
-    }
-    .track {
-      position: relative;
-      width: 10rem;
-      height: var(--dot);
-      flex: none;
-    }
-    .track::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(var(--dot) / 2 - 0.5px);
-      border-top: 1px solid var(--rule);
-    }
-    .track > i {
-      position: absolute;
-      top: 0;
-      left: var(--a);
-      width: calc(var(--b) - var(--a));
-      height: var(--dot);
-    }
-    .track > i::before {
-      content: "";
-      position: absolute;
-      left: calc(var(--dot) / 2);
-      right: calc(var(--dot) / 2);
-      top: calc(var(--dot) / 2 - 1px);
-      border-top: 2px solid var(--ink);
-    }
-    .track > i::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: var(--dot);
-      border-radius: 50%;
-      background: var(--ink);
-    }
-    .track > i > b {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: var(--dot);
-      height: var(--dot);
-      border-radius: 50%;
-      background: var(--ink);
-    }
-    .track > i.point::before { display: none; }
-    .track > i.point::after { left: calc(50% - var(--dot) / 2); }
-    .track > i.point > b { display: none; }
-    .when .meta { min-width: 10.25rem; }
-    .track > i.ongoing::before { border-top: 1px dashed var(--ink-2); top: calc(var(--dot) / 2 - 0.5px); }
-    .track > i.ongoing > b { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); }
     .job .summary { margin-top: 0.5rem; color: var(--ink-2); max-width: 44rem; }
     .job ul {
       margin-top: 0.9rem;
@@ -464,7 +439,7 @@
     .job li + li { margin-top: 0.45rem; }
     .job li::marker { color: var(--muted); }
     .job li strong { font-weight: 600; }
-    .job .job-head + p { margin-top: 0.5rem; }
+    .job .job-head + p { margin-top: 0.5rem; max-width: 44rem; }
 
     /* Skills */
     .skills { max-width: 50rem; font-size: 0.9375rem; }
@@ -487,6 +462,15 @@
     .site-footer .wrap { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.875rem; }
 
     @media (max-width: 64rem) {
+      .hero .wrap { grid-template-columns: var(--side) minmax(0, 1fr); }
+      .facts {
+        grid-column: 2;
+        margin-top: 0.5rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+        max-width: 40rem;
+      }
       .kikan-fig { grid-template-columns: minmax(0, 34rem); }
       .readout { height: 3em; }
     }
@@ -504,7 +488,10 @@
       .hero-text { display: contents; }
       .hero h1 { grid-column: 2; grid-row: 1; font-size: clamp(2rem, 1.2rem + 4vw, 2.5rem); }
       .hero .role { grid-column: 2; grid-row: 2; margin-top: 0.5rem; font-size: 1.125rem; }
-      .hero .lede, .hero .status, .hero .actions { grid-column: 1 / -1; }
+      .hero .lede, .hero .actions, .facts { grid-column: 1 / -1; }
+      .facts { margin-top: 2rem; grid-template-columns: minmax(0, 1fr); }
+      .facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1.1rem; padding-block: 0.55rem 0.6rem; }
+      .facts dt { margin: 0; }
       .field-portrait { margin-top: 0.3rem; }
       .hero .lede { font-size: 1.0625rem; margin-top: 1.25rem; }
       .actions { margin-top: 1.5rem; }
@@ -513,11 +500,12 @@
       .project h3 { font-size: 1.3125rem; }
       .skills > div { grid-template-columns: minmax(0, 1fr); }
       .scatter-bar, .scatter-foot { padding-inline: 0.75rem; }
-      .when .meta { min-width: 0; }
-    }
+      }
 
     @media (max-width: 24rem) {
-      .track { width: 6.5rem; }
+      .site-nav { gap: 1rem; }
+      .handle { padding-block: 0.5rem; }
+      .handle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
 
     @media (pointer: coarse) {
@@ -535,10 +523,11 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="handle" href="#top"><span class="dot" aria-hidden="true"></span>justincqz</a>
+      <a class="handle" href="#top"><span class="dot" aria-hidden="true"></span><span class="handle-text">justincqz</span></a>
       <nav class="site-nav" aria-label="Sections">
         <a href="#experience">Experience</a>
         <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -557,13 +546,18 @@
           <h1 id="name">Justin Chong</h1>
           <p class="role">Technical lead for backend, platform and AI systems in regulated production.</p>
           <p class="lede">I design data-intensive systems and lead the teams that ship them. As founding engineer at Aival, a clinical-AI company, I led a five-person team that delivered validation and monitoring software to five NHS sites, and took the company through ISO&nbsp;27001 certification.</p>
-          <p class="status">Based in Kuala Lumpur. Open to technical lead and staff engineering roles.</p>
           <div class="actions">
             <a class="button" href="assets/Justin_Chong_CV.pdf" target="_blank" rel="noopener">View résumé <small>PDF</small></a>
             <a class="text-link" href="#scatter-demo">Try the Scatter demo ↓</a>
             <a class="text-link" href="mailto:justincqz@gmail.com">justincqz@gmail.com</a>
           </div>
         </div>
+        <dl class="facts">
+          <div><dt>Open to</dt><dd>Technical lead and staff engineering roles</dd></div>
+          <div><dt>Based in</dt><dd>Kuala Lumpur, Malaysia</dd></div>
+          <div><dt>Education</dt><dd>Imperial College London, MEng Computing (AI), First Class Honours</dd></div>
+          <div><dt>Research</dt><dd>Three papers on active learning, explainability and medical AI (<a href="https://scholar.google.com/citations?user=ZB1YY-cAAAAJ">Google Scholar</a>)</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -575,56 +569,14 @@
           <article class="job" id="xp-aival">
             <div class="job-head">
               <h3>Aival <span>— Founding engineer, technical lead</span></h3>
-              <p class="when"><span class="track" aria-hidden="true"><i style="--a:40%;--b:90%"><b></b></i></span><span class="meta">2021 – 2025 · London</span></p>
+              <p class="meta">2021 – 2025 · London</p>
             </div>
-            <p class="summary">AI validation and monitoring software for hospital radiology. As founding engineer I owned product, platform and client delivery end to end, from architecture to production support.</p>
+            <p class="summary">AI validation and monitoring software for hospital radiology. I owned the platform from architecture to production support, and set the engineering team’s standards for hiring, onboarding, code review, testing and releases.</p>
             <ul>
-              <li><strong>Delivery.</strong> Delivered the product to five NHS sites, on-premises and in the cloud. I led infrastructure planning, procurement and hardening, backup and recovery, data migration, on-site rollout, remote upgrades and production support.</li>
-              <li><strong>Security.</strong> Implemented ISO&nbsp;27001 and took the company through certification, alongside GDPR, DTAC and HIPAA requirements.</li>
-              <li><strong>Team.</strong> Led a five-person engineering team and set its standards for hiring, onboarding, code review, testing and releases.</li>
-              <li><strong>Product.</strong> Turned NHS clinical, operational and regulatory requirements into specifications, roadmaps and delivery plans. Designed the REST services and DICOM ingestion and analytics workflows for a capacity of up to 1 million chest X-rays a month and 20,000 CT angiograms (about 2&nbsp;TB) per site each month.</li>
+              <li><strong>Three kinds of host.</strong> Across the five sites the product ran on physical on-premises servers, hospital-managed Linux VMs and GCP cloud VMs. I led infrastructure planning, procurement and hardening, backup and recovery, data migration, on-site installs and remote upgrades for all three.</li>
+              <li><strong>ISO&nbsp;27001 in practice.</strong> I implemented the controls behind the certification (access control, server hardening, secure connectivity and release governance) alongside GDPR, DTAC and HIPAA requirements.</li>
+              <li><strong>Design capacity.</strong> I designed the REST services and DICOM ingestion for up to 1 million chest X-rays a month, and up to 20,000 CT angiograms (about 2&nbsp;TB) per site each month.</li>
             </ul>
-          </article>
-
-          <article class="job" id="xp-independent">
-            <div class="job-head">
-              <h3>Independent <span>— Software and AI contract work</span></h3>
-              <p class="when"><span class="track" aria-hidden="true"><i class="ongoing" style="--a:30%;--b:100%"><b></b></i></span><span class="meta">2020 – present</span></p>
-            </div>
-            <ul>
-              <li>Backend services, admin workflows and the mobile app for a children’s mental-health platform.</li>
-              <li><a href="#scatter">Metalynx Scatter</a>, shown under Work.</li>
-            </ul>
-          </article>
-
-          <article class="job" id="xp-emotech">
-            <div class="job-head">
-              <h3>Emotech <span>— Full-stack software engineer</span></h3>
-              <p class="when"><span class="track" aria-hidden="true"><i class="point" style="--a:30%;--b:40%"><b></b></i></span><span class="meta">2020 · London</span></p>
-            </div>
-            <ul>
-              <li>Tested scalability and reliability for trial launches of more than 20,000 concurrent users across PostgreSQL, MongoDB, Redis, RabbitMQ, Jenkins and Kubernetes.</li>
-              <li>Built Java/Spring Boot REST and OAuth services and client-facing features for a multi-region language-learning product, integrating NLP and video-recognition components.</li>
-            </ul>
-          </article>
-
-          <article class="job" id="xp-netcraft">
-            <div class="job-head">
-              <h3>Netcraft <span>— Computer scientist, placement</span></h3>
-              <p class="when"><span class="track" aria-hidden="true"><i class="point" style="--a:20%;--b:30%"><b></b></i></span><span class="meta">2019 · London</span></p>
-            </div>
-            <ul>
-              <li>Cut memory use by 13× in a phishing classifier and 7× in its image processing, while making both more robust to overlays, OCR content and dynamic HTML.</li>
-              <li>Built core parts of the autonomous phishing-classification platform, including the malicious-JavaScript detector and an OCR brand-recognition model.</li>
-            </ul>
-          </article>
-
-          <article class="job" id="xp-imperial">
-            <div class="job-head">
-              <h3>Imperial College London <span>— MEng Computing (AI)</span></h3>
-              <p class="when"><span class="track" aria-hidden="true"><i style="--a:0%;--b:50%"><b></b></i></span><span class="meta">2017 – 2021</span></p>
-            </div>
-            <p>First Class Honours. Published three papers on active learning, explainability and medical AI (<a href="https://scholar.google.com/citations?user=ZB1YY-cAAAAJ">Google Scholar</a>).</p>
           </article>
 
         </div>
@@ -679,23 +631,62 @@
           <article class="project" id="kikan" aria-labelledby="kikan-title">
             <h3 id="kikan-title">Kikan</h3>
             <p class="sub meta">Autonomous engineering harness · in development</p>
-            <p class="copy">Kikan is a harness I’m building to take a one-line feature idea through research, planning, implementation and testing with minimal supervision. Every issue moves through explicit states, and no developer agent starts until a plan has been approved. I build Kikan with Kikan: both issues below are features of Kikan itself.</p>
+            <p class="copy">Kikan is a harness I’m building to take a one-line feature idea through research, planning, implementation and testing with minimal supervision. Every issue moves through explicit states, and no developer agent starts until a plan has been approved. Kikan is built with Kikan: the issues below are its own features.</p>
 
             <figure class="kikan-fig">
               <div class="frame shot">
                 <picture>
-                  <source media="(max-width: 40rem)" srcset="assets/images/kikan-feed-narrow.png" width="432" height="271">
-                  <img src="assets/images/kikan-feed.png" alt="Kikan’s action centre and activity feed, newest first. Issue #1, ‘Stop keyboard hotkeys from triggering browser behavior’, went from Planner started to Plan completed on 20 May and is ready for development. Issue #3, ‘Image support in issues’, went from Planner started through Plan blocked, Plan proposed, Plan approved and Plan completed to Developer started on 22 May." width="544" height="416">
+                  <source media="(max-width: 40rem)" srcset="assets/images/kikan-feed-narrow.png" width="306" height="303">
+                  <img src="assets/images/kikan-feed.png" alt="Kikan’s global activity feed, newest first. Issue #1: Planner started 05/20 19:18, Plan proposed 21:52, Plan approved 21:58, Plan completed 22:02. Issue #3: Planner started 05/22 18:55, Plan blocked 19:51, Plan proposed 21:38, Plan approved 22:58, Plan completed 23:04, Developer started 23:06." width="544" height="303">
                 </picture>
               </div>
               <figcaption>
-                <p>Kikan’s activity feed, newest first.</p>
+                <p>Kikan’s activity feed for two of its own issues, newest first.</p>
                 <ol class="issues">
-                  <li><span class="meta">#1 · 20 May</span>Planned and approved in 2&nbsp;h&nbsp;44&nbsp;m without blocking, then queued for development.</li>
-                  <li><span class="meta">#3 · 22 May</span>The planner blocked after 56&nbsp;minutes. A revised plan was approved at 22:58, and a developer agent picked it up eight minutes later.</li>
+                  <li><span class="meta">#1 · Stop keyboard hotkeys from triggering browser behaviour</span>Planned without a block: from <i>Planner started</i> at 19:18 to <i>Plan completed</i> at 22:02 on 20 May.</li>
+                  <li><span class="meta">#3 · Image support in issues</span>The planner blocked at 19:51, 56 minutes in. A revised plan was approved at 22:58, and a developer agent started at 23:06.</li>
                 </ol>
               </figcaption>
             </figure>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="other" aria-labelledby="other-title">
+      <div class="wrap">
+        <h2 id="other-title">Other experience</h2>
+        <div class="section-body">
+
+          <article class="job" id="xp-independent">
+            <div class="job-head">
+              <h3>Independent <span>— Software and AI contract work</span></h3>
+              <p class="meta">2020 – present</p>
+            </div>
+            <p>Client engagements from requirements to production, including the backend services, admin workflows and mobile app for a children’s mental-health platform.</p>
+          </article>
+
+          <article class="job" id="xp-emotech">
+            <div class="job-head">
+              <h3>Emotech <span>— Full-stack software engineer</span></h3>
+              <p class="meta">2020 · London</p>
+            </div>
+            <ul>
+              <li>Tested scalability and reliability for trial launches of more than 20,000 concurrent users across PostgreSQL, MongoDB, Redis, RabbitMQ, Jenkins and Kubernetes.</li>
+              <li>Built Java/Spring Boot REST and OAuth services and client-facing features for a multi-region language-learning product, integrating NLP and video-recognition components.</li>
+            </ul>
+          </article>
+
+          <article class="job" id="xp-netcraft">
+            <div class="job-head">
+              <h3>Netcraft <span>— Computer scientist, placement</span></h3>
+              <p class="meta">2019 · London</p>
+            </div>
+            <ul>
+              <li>Cut memory use by 13× in a phishing classifier and 7× in its image processing, while making both more robust to overlays, OCR content and dynamic HTML.</li>
+              <li>Built core parts of the autonomous phishing-classification platform, including the malicious-JavaScript detector and an OCR brand-recognition model.</li>
+            </ul>
           </article>
 
         </div>
@@ -749,8 +740,9 @@
     const sample = document.createElement('canvas');
     const sctx = sample.getContext('2d', { willReadFrequently: true });
     const INK = '#1b1b18';
-    // Crop: head and shoulders, centred on the face.
-    const ZOOM = 1.6, FOCUS_X = 0.46, FOCUS_Y = 0.1;
+    // Crop: centred on the face, tighter when the portrait is small. Below the chin the
+    // hand and collar fade out, so the face carries the likeness.
+    const FOCUS_X = 0.47, FOCUS_Y = 0.3;
     const clamp01 = v => Math.min(1, Math.max(0, v));
     const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
@@ -774,7 +766,12 @@
       if (!W || !H || !img.naturalWidth) return;
       // Always draw at 2x or more, so the dots stay round when the browser scales the canvas down.
       const dpr = Math.max(window.devicePixelRatio || 1, 2);
-      const pitch = W < 120 ? 2.2 : 2.7;
+      const small = W < 120;
+      const pitch = small ? 2.2 : 2.7;
+      const ZOOM = small ? 2 : 1.8;
+      // Tone curve: skin mid-tones clear to paper, so only hair, brows, eyes, mouth and
+      // jacket carry ink and the skin and hand do not break into noise.
+      const CLEAR = small ? 0.92 : 0.85, GAMMA = 0.7, MIN_R = small ? 0.4 : 0.45;
       const rowH = pitch * 0.866;
       const cols = Math.ceil(W / pitch) + 1, rows = Math.ceil(H / rowH) + 1;
 
@@ -782,7 +779,7 @@
       const s = Math.max(W / sw, H / sh) * ZOOM;
       const cw = W / s, ch = H / s;
       const cx = Math.min(sw - cw, Math.max(0, sw * FOCUS_X - cw / 2));
-      const cy = Math.min(sh - ch, Math.max(0, (sh - ch) * FOCUS_Y));
+      const cy = Math.min(sh - ch, Math.max(0, sh * FOCUS_Y - ch / 2));
       sample.width = cols;
       sample.height = rows;
       sctx.imageSmoothingQuality = 'high';
@@ -804,11 +801,11 @@
         if (bg[i] < 0.5) subject.push(lum[i]);
       }
       // Unsharp mask on the dot grid: lifts the eyes, brows and mouth out of the mid-tones.
-      const blur = boxBlur(lum, cols, rows, 3);
-      for (let i = 0; i < n; i++) lum[i] += 1.1 * (lum[i] - blur[i]);
+      const blur = boxBlur(lum, cols, rows, small ? 2 : 3);
+      for (let i = 0; i < n; i++) lum[i] += 1.0 * (lum[i] - blur[i]);
       subject.sort((a, b) => a - b);
       const lo = subject.length ? subject[Math.floor(subject.length * 0.04)] : 0.1;
-      const hi = subject.length ? subject[Math.floor(subject.length * 0.97)] : 0.9;
+      const hi = subject.length ? subject[Math.floor(subject.length * (small ? 0.93 : 0.92))] : 0.9;
 
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
@@ -819,15 +816,15 @@
       for (let r = 0; r < rows; r++) {
         const y = r * rowH + pitch * 0.5;
         const off = (r % 2) * pitch * 0.5;
-        const fadeBottom = smooth(H, H * 0.82, y);
+        const fadeBottom = smooth(H * 0.98, H * 0.78, y);
         for (let c = 0; c < cols; c++) {
           const x = c * pitch + off;
           const i = r * cols + c;
-          const tone = Math.pow(clamp01((lum[i] - lo) / (hi - lo || 1)), 0.6);
+          const tone = Math.pow(smooth(0.03, CLEAR, (lum[i] - lo) / (hi - lo || 1)), GAMMA);
           const keep = (1 - bg[i]) * fadeBottom * smooth(W, W * 0.9, x) * smooth(0, W * 0.1, x);
           const ink = (1 - tone) * keep;
           const rad = maxR * Math.sqrt(ink);
-          if (rad < 0.35) continue;
+          if (rad < MIN_R) continue;
           dots.moveTo(x + rad, y);
           dots.arc(x, y, rad, 0, Math.PI * 2);
         }
@@ -1033,6 +1030,7 @@
         const shown = points.filter(visible);
         const wrong = shown.filter(p => p.pred !== p.label).length;
         html = `<b>${shown.length}</b> samples · <b>${wrong}</b> misclassified`;
+        if (hidden.size) html += ` · ${CLASSES.filter((c, k) => hidden.has(k)).map(c => c.name).join(', ')} hidden`;
       }
       if (readout.innerHTML !== html) readout.innerHTML = html;
       const list = steppable();
@@ -1057,40 +1055,37 @@
       schedule();
     }
 
+    // The class toggles stay in the legend in both colour modes, so a hidden class is always
+    // visible as hidden. Only Reset clears the filter.
     function renderLegend() {
       legend.textContent = '';
-      if (mode === 'label') {
-        CLASSES.forEach((c, k) => {
-          const b = document.createElement('button');
-          b.type = 'button';
+      CLASSES.forEach((c, k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(!hidden.has(k)));
+        const swatch = mode === 'label' ? c.color : 'var(--frame-text)';
+        b.innerHTML = `<span class="swatch" style="--c:${swatch}"></span>${c.name}`;
+        b.addEventListener('click', () => {
+          if (hidden.has(k)) hidden.delete(k);
+          else if (hidden.size < CLASSES.length - 1) hidden.add(k);
           b.setAttribute('aria-pressed', String(!hidden.has(k)));
-          b.innerHTML = `<span class="swatch" style="--c:${c.color}"></span>${c.name}`;
-          b.addEventListener('click', () => {
-            if (hidden.has(k)) hidden.delete(k);
-            else if (hidden.size < CLASSES.length - 1) hidden.add(k);
-            b.setAttribute('aria-pressed', String(!hidden.has(k)));
-            if (pinned && !visible(pinned)) pinned = null;
-            const shown = points.filter(visible).length;
-            announce(`${c.name} ${hidden.has(k) ? 'hidden' : 'shown'}. ${shown} samples visible.`);
-            schedule();
-          });
-          legend.appendChild(b);
+          if (pinned && !visible(pinned)) pinned = null;
+          const shown = points.filter(visible).length;
+          announce(`${c.name} ${hidden.has(k) ? 'hidden' : 'shown'}. ${shown} samples visible.`);
+          schedule();
         });
-        const key = document.createElement('span');
-        key.className = 'key';
-        key.innerHTML = '<span class="swatch ring"></span>misclassified';
-        legend.appendChild(key);
-      } else {
-        const key = document.createElement('span');
-        key.className = 'key';
-        key.innerHTML = 'uncertain <span class="ramp"></span> confident';
-        legend.appendChild(key);
-      }
+        legend.appendChild(b);
+      });
+      const key = document.createElement('span');
+      key.className = 'key';
+      key.innerHTML = mode === 'label'
+        ? '<span class="swatch ring"></span>misclassified'
+        : 'uncertain <span class="ramp"></span> confident';
+      legend.appendChild(key);
     }
 
     function setMode(next) {
       mode = next;
-      hidden.clear();
       modeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
       renderLegend();
       schedule();
@@ -1168,6 +1163,7 @@
       pitch = START.pitch;
       pinned = null;
       hover = null;
+      hidden.clear();
       setMode('label');
       announce(`Reset: all ${points.length} samples shown, coloured by label.`);
     });
