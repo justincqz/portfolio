@@ -6,11 +6,11 @@ Personal site for Justin Chong, a technical lead working across backend, platfor
 
 ## Contents
 
-- **Work**: Metalynx Scatter (a small interactive re-creation of its 3D view on synthetic data) and Kikan (activity-feed screenshot and one issue's trace).
-- **Experience**: a year-axis timeline, then independent contract work, Aival, Emotech, Netcraft and Imperial.
+- **Experience** (straight after the introduction): Aival first, then independent contract work, Emotech, Netcraft and Imperial. Each entry carries its span on a shared 2017–2026 track.
+- **Work**: Metalynx Scatter (a small interactive re-creation of its 3D view on synthetic data) and Kikan (activity-feed screenshot with a short reading of two issues).
 - **Skills and contact**.
 
-The visual motif is a point on a hairline: the portrait is drawn as a dot field from `portrait.jpg` (canvas, with a greyscale image fallback), sections open with a dotted rule, and the career and Kikan timelines use the same dots.
+The visual motif is a point on a hairline: the portrait is drawn as a dot field from `portrait.jpg` (canvas at 2x or more, with the blue background keyed out and a greyscale image fallback), sections open with a dotted rule, and the experience tracks use the same dots.
 - **Résumé**: `assets/Justin_Chong_CV.pdf`.
 
 ## Project structure
