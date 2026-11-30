@@ -1,28 +1,28 @@
 # Justin Chong — Portfolio
 
-A static personal portfolio for Justin Chong, a technical lead and product engineer working across backend platforms, AI/data systems, product delivery, and regulated production operations.
+Personal site for Justin Chong, a technical lead working across backend, platform and AI/data products.
 
 **Live site:** <https://justincqz.com/>
-**GitHub Pages source:** <https://justincqz.github.io/portfolio/>
 
-## What is included
+## Contents
 
-- **Systems architecture** — a confidentiality-safe clinical-AI delivery model.
-- **Product portfolio** — Metalynx Scatter, Kikan, and a Radiology Viewer direction.
-- **Kikan evidence gallery** — working interface screenshots covering the home dashboard, workstation logs, and an earlier dashboard iteration.
-- **Experience and capabilities** — concise evidence-led career and skills sections.
-- **Résumé** — `assets/Justin_Chong_CV.pdf`, linked from every résumé CTA.
+- **Introduction**: name, role, summary and résumé link, with a short facts column (availability, location, education, research).
+- **Experience**: Aival, the most recent and main role.
+- **Work**: Metalynx Scatter (a small interactive re-creation of its 3D view on synthetic data) and Kikan (a gallery of real screenshots: a lead plan review, then drafts, a build session, checks and results; each opens in an accessible lightbox).
+- **Other experience**: independent contract work, Emotech and Netcraft.
+- **Skills and contact**.
 
-The site intentionally avoids client data, credentials, named customer endorsements, and proprietary implementation details. Kikan and the Radiology Viewer are described at the level supported by the available evidence; Kikan is not presented as proven production autonomy.
+The visual motif is a point on a hairline: the portrait is drawn as a dot field from `portrait.jpg` (canvas at 2x or more, with the blue background keyed out, skin mid-tones cleared and a greyscale image fallback), and sections, experience entries, the facts column and the Kikan captions use the same point.
+- **Résumé**: `assets/Justin_Chong_CV.pdf`.
 
 ## Project structure
 
-- `index.html` — production entry point; standalone, no-build portfolio page
-- `assets/images/` — portrait and Kikan product screenshots
-- `assets/Justin_Chong_CV.pdf` — downloadable/viewable résumé
-- `planning/` — public design and information-architecture notes
-- `.github/workflows/pages.yml` — GitHub Pages deployment
-- `.nojekyll` — prevents Jekyll processing
+- `index.html`: the whole site. Static HTML, CSS and a small inline script; no build step.
+- `assets/fonts/`: self-hosted IBM Plex Sans and Mono (latin subset, SIL Open Font License; see `OFL.txt`).
+- `assets/images/`: portrait and Kikan screenshots as WebP (`kikan-*.webp` at 1600px wide for desktop, `kikan-*-m.webp` captured from Kikan’s own mobile layout at 780px wide).
+- `assets/favicon.svg`, `assets/apple-touch-icon.png`: icons.
+- `planning/`: early design and content notes (not deployed).
+- `.github/workflows/pages.yml`: GitHub Pages deployment.
 
 ## Run locally
 
@@ -32,20 +32,12 @@ python3 -m http.server 4175 --bind 127.0.0.1
 
 Open <http://127.0.0.1:4175/>.
 
-## Deploy with GitHub Pages
+## Deploy
 
-The workflow deploys the repository root whenever `main` changes.
+The workflow copies only `index.html`, `assets/`, `CNAME` and `.nojekyll` into `_site/` and deploys that to GitHub Pages whenever `main` changes. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 
-1. Push the repository to GitHub.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main`, or run **Deploy static site to GitHub Pages** from the Actions tab.
+## Checks before publishing
 
-There is no framework or build step. GitHub Pages serves the root `index.html` and the files under `assets/` directly. Add a custom domain later in **Settings → Pages** when one is available.
-
-## Verification targets
-
-- Desktop: 1440 × 900
-- Tablet: 768 × 1024
-- Mobile: 390 × 844
-
-The page is designed for keyboard navigation, reduced motion, JavaScript-disabled fallback content, and a narrow mobile layout.
+- Layout at 1440 × 900, 390 × 844 and 320 wide, with no horizontal scroll.
+- Scatter: hidden classes stay hidden across colour modes; only Reset clears them.
+- Keyboard navigation, visible focus and reduced motion.
