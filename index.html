@@ -374,35 +374,90 @@
     .caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); max-width: 44rem; }
     .caption strong { font-weight: 500; color: var(--ink-2); }
 
-    /* Kikan */
-    .kikan-fig {
+    /* Kikan: a lead screenshot, a gallery and a lightbox */
+    .gallery { margin-top: 1.75rem; }
+    .shot {
+      position: relative; /* contains the sr-only hint inside the mobile scroller */
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: #f3f2ee;
+      cursor: zoom-in;
+    }
+    .shot:hover { border-color: var(--muted); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .shot-cap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+    .shots {
+      list-style: none;
+      padding: 0;
+      margin-top: 2rem;
       display: grid;
-      grid-template-columns: minmax(0, 34rem) minmax(14rem, 1fr);
-      gap: 1.25rem 2.5rem;
-      align-items: start;
-      margin-top: 1.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 1.5rem;
     }
-    .shot { padding: 0.5rem; }
-    .shot img { width: 100%; border-radius: 3px; }
-    .kikan-fig figcaption { font-size: 0.9375rem; color: var(--ink-2); }
-    .kikan-fig figcaption > p:first-child { color: var(--muted); }
-    .issues { list-style: none; padding: 0; margin-top: 0.9rem; }
-    .issues li {
-      position: relative;
-      padding: 0.7rem 0 0.75rem;
-      border-top: 1px solid var(--rule);
+    .shots .shot { aspect-ratio: 16 / 10; }
+    /* Each thumbnail shows a legible detail of its view (--x and --y are fractions of the
+       screenshot's width); the whole view opens in the lightbox. */
+    .shots .shot img {
+      width: calc(var(--zoom, 1) * 100%);
+      max-width: none;
+      height: auto;
+      margin: calc(var(--y, 0) * var(--zoom, 1) * -100%) 0 0 calc(var(--x, 0) * var(--zoom, 1) * -100%);
     }
-    .issues li::before {
-      content: "";
-      position: absolute;
-      top: calc(var(--dot) / -2 + 0.5px);
-      left: 0;
-      width: var(--dot);
-      height: var(--dot);
-      border-radius: 50%;
-      background: var(--ink);
+
+    .lightbox {
+      width: min(100vw - 2rem, 84rem);
+      max-width: none;
+      max-height: calc(100dvh - 2rem);
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
     }
-    .issues .meta { display: block; margin-bottom: 0.15rem; }
+    .lightbox[open] { display: flex; flex-direction: column; }
+    .lightbox::backdrop { background: rgb(22 23 20 / 0.9); }
+    html:has(.lightbox[open]) { overflow: hidden; }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.5rem 0.5rem 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .lb-title { display: flex; align-items: center; gap: 0.6rem; flex: 1; min-width: 0; font-weight: 500; }
+    .lb-title .meta { font-weight: 400; white-space: nowrap; }
+    .lb-bar button {
+      font: inherit;
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      cursor: pointer;
+    }
+    .lb-bar button:hover { border-color: var(--ink-2); color: var(--accent); }
+    .lb-body { overflow: auto; padding: 1rem; display: grid; place-items: start center; }
+    .lb-body img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100dvh - 2rem - 3.6rem - 2rem);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
 
     /* Experience: entries are separated by the same point-on-a-hairline */
     .job + .job {
@@ -471,7 +526,6 @@
         column-gap: 2rem;
         max-width: 40rem;
       }
-      .kikan-fig { grid-template-columns: minmax(0, 34rem); }
       .readout { height: 3em; }
     }
 
@@ -501,6 +555,28 @@
       .skills > div { grid-template-columns: minmax(0, 1fr); }
       .scatter-bar, .scatter-foot { padding-inline: 0.75rem; }
       }
+
+    /* Mobile: the lead keeps a portrait crop; the rest scroll sideways, one card at a time. */
+    @media (max-width: 40rem) {
+      .shot-lead .shot { aspect-ratio: 390 / 437; }
+      .shots {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 74%;
+        gap: 1rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.75rem;
+      }
+      .shots > li { scroll-snap-align: start; }
+      .shots .shot { aspect-ratio: 3 / 4; }
+      .shots .shot img { width: 100%; height: 100%; margin: 0; }
+      .lightbox { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
+      .lb-bar { padding-left: 0.75rem; }
+      .lb-body { padding: 0.5rem; }
+      .lb-body img { width: 100%; max-height: none; }
+    }
 
     @media (max-width: 24rem) {
       .site-nav { gap: 1rem; }
@@ -631,23 +707,80 @@
           <article class="project" id="kikan" aria-labelledby="kikan-title">
             <h3 id="kikan-title">Kikan</h3>
             <p class="sub meta">Autonomous engineering harness · in development</p>
-            <p class="copy">Kikan is a harness I’m building to take a one-line feature idea through research, planning, implementation and testing with minimal supervision. Every issue moves through explicit states, and no developer agent starts until a plan has been approved. Kikan is built with Kikan: the issues below are its own features.</p>
+            <p class="copy">Kikan is a harness I’m building to take a one-line idea through planning, building and checking with minimal supervision. Every task moves through the same stages, from draft to plan, ready, deliver and done, and no builder starts until its plan is approved. Kikan is built with Kikan: these screenshots are from its own tasks.</p>
 
-            <figure class="kikan-fig">
-              <div class="frame shot">
-                <picture>
-                  <source media="(max-width: 40rem)" srcset="assets/images/kikan-feed-narrow.png" width="306" height="303">
-                  <img src="assets/images/kikan-feed.png" alt="Kikan’s global activity feed, newest first. Issue #1: Planner started 05/20 19:18, Plan proposed 21:52, Plan approved 21:58, Plan completed 22:02. Issue #3: Planner started 05/22 18:55, Plan blocked 19:51, Plan proposed 21:38, Plan approved 22:58, Plan completed 23:04, Developer started 23:06." width="544" height="303">
-                </picture>
+            <div class="gallery" data-gallery>
+              <figure class="shot-fig shot-lead">
+                <a class="shot" href="assets/images/kikan-plan.webp" data-mobile="assets/images/kikan-plan-m.webp" aria-haspopup="dialog">
+                  <picture>
+                    <source media="(max-width: 40rem)" srcset="assets/images/kikan-plan-m.webp" width="780" height="1456">
+                    <img src="assets/images/kikan-plan.webp" width="1600" height="997" loading="lazy" decoding="async" alt="Kikan’s plan review for one of its own tasks. The blueprint sets out a two-point proposal and two parts with step counts, then collapsed sections for assumptions, wrap-up, what is not in scope and findings, above Follow up and Approve anyway &amp; Queue buttons.">
+                  </picture>
+                  <span class="sr-only">(opens a larger view)</span>
+                </a>
+                <figcaption class="shot-cap"><span class="dot" aria-hidden="true"></span>Plan review</figcaption>
+              </figure>
+              <ul class="shots" role="list">
+                <li>
+                  <figure class="shot-fig">
+                    <a class="shot" style="--zoom: 1.8; --y: 0.212" href="assets/images/kikan-drafts.webp" data-mobile="assets/images/kikan-drafts-m.webp" aria-haspopup="dialog">
+                      <picture>
+                        <source media="(max-width: 40rem)" srcset="assets/images/kikan-drafts-m.webp" width="780" height="1676">
+                        <img src="assets/images/kikan-drafts.webp" width="1600" height="1017" loading="lazy" decoding="async" alt="Kikan’s Drafts board: a box asking what to build, fix or try, a suggestion Kikan raised after repeated errors in another project, and draft cards from three projects.">
+                      </picture>
+                      <span class="sr-only">(opens a larger view)</span>
+                    </a>
+                    <figcaption class="shot-cap"><span class="dot" aria-hidden="true"></span>Drafts</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <figure class="shot-fig">
+                    <a class="shot" style="--zoom: 1.8" href="assets/images/kikan-build.webp" data-mobile="assets/images/kikan-build-m.webp" aria-haspopup="dialog">
+                      <picture>
+                        <source media="(max-width: 40rem)" srcset="assets/images/kikan-build-m.webp" width="780" height="1976">
+                        <img src="assets/images/kikan-build.webp" width="1600" height="976" loading="lazy" decoding="async" alt="A completed task’s builder session: the builder’s file edits with line counts, then its note that all four acceptance checks and 1,471 tests passed.">
+                      </picture>
+                      <span class="sr-only">(opens a larger view)</span>
+                    </a>
+                    <figcaption class="shot-cap"><span class="dot" aria-hidden="true"></span>Build session</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <figure class="shot-fig">
+                    <a class="shot" style="--zoom: 1.8" href="assets/images/kikan-checks.webp" data-mobile="assets/images/kikan-checks-m.webp" aria-haspopup="dialog">
+                      <picture>
+                        <source media="(max-width: 40rem)" srcset="assets/images/kikan-checks-m.webp" width="780" height="1100">
+                        <img src="assets/images/kikan-checks.webp" width="1600" height="1017" loading="lazy" decoding="async" alt="A completed task’s overview: 5 of 5 steps built and 2 of 2 checks passed, followed by the first check and the evidence recorded for it.">
+                      </picture>
+                      <span class="sr-only">(opens a larger view)</span>
+                    </a>
+                    <figcaption class="shot-cap"><span class="dot" aria-hidden="true"></span>Checks</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <figure class="shot-fig">
+                    <a class="shot" style="--zoom: 1.8" href="assets/images/kikan-results.webp" data-mobile="assets/images/kikan-results-m.webp" aria-haspopup="dialog">
+                      <picture>
+                        <source media="(max-width: 40rem)" srcset="assets/images/kikan-results-m.webp" width="780" height="1536">
+                        <img src="assets/images/kikan-results.webp" width="1600" height="922" loading="lazy" decoding="async" alt="Kikan’s Results page for all time: 2 tasks finished, 6 of 6 checks passed first time, a typical time of 38 minutes, usage and tokens spent and an activity grid of drafts, plans and work completed.">
+                      </picture>
+                      <span class="sr-only">(opens a larger view)</span>
+                    </a>
+                    <figcaption class="shot-cap"><span class="dot" aria-hidden="true"></span>Results</figcaption>
+                  </figure>
+                </li>
+              </ul>
+            </div>
+
+            <dialog class="lightbox" aria-labelledby="lb-caption" data-lightbox>
+              <div class="lb-bar">
+                <p class="lb-title" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="lb-caption" data-lb-caption></span><span class="meta" data-lb-count></span></p>
+                <button type="button" data-lb-step="-1" aria-label="Previous screenshot">‹</button>
+                <button type="button" data-lb-step="1" aria-label="Next screenshot">›</button>
+                <button type="button" data-lb-close aria-label="Close">✕</button>
               </div>
-              <figcaption>
-                <p>Kikan’s activity feed for two of its own issues, newest first.</p>
-                <ol class="issues">
-                  <li><span class="meta">#1 · Stop keyboard hotkeys from triggering browser behaviour</span>Planned without a block: from <i>Planner started</i> at 19:18 to <i>Plan completed</i> at 22:02 on 20 May.</li>
-                  <li><span class="meta">#3 · Image support in issues</span>The planner blocked at 19:51, 56 minutes in. A revised plan was approved at 22:58, and a developer agent started at 23:06.</li>
-                </ol>
-              </figcaption>
-            </figure>
+              <div class="lb-body"><img alt="" data-lb-img></div>
+            </dialog>
           </article>
 
         </div>
@@ -1200,6 +1333,66 @@
     else window.addEventListener('resize', resize);
     resize();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  })();
+
+  /* Kikan gallery: each screenshot opens in a modal dialog. Without JS the links open the image. */
+  (() => {
+    const gallery = document.querySelector('[data-gallery]');
+    const dlg = document.querySelector('[data-lightbox]');
+    if (!gallery || !dlg || typeof dlg.showModal !== 'function') return;
+    const links = [...gallery.querySelectorAll('a.shot')];
+    const img = dlg.querySelector('[data-lb-img]');
+    const caption = dlg.querySelector('[data-lb-caption]');
+    const count = dlg.querySelector('[data-lb-count]');
+    const body = dlg.querySelector('.lb-body');
+    const closeBtn = dlg.querySelector('[data-lb-close]');
+    const narrow = window.matchMedia('(max-width: 40rem)');
+    let index = 0;
+    let opener = null;
+
+    function show(n) {
+      index = (n + links.length) % links.length;
+      const link = links[index];
+      img.src = narrow.matches ? link.dataset.mobile : link.getAttribute('href');
+      img.alt = link.querySelector('img').alt;
+      caption.textContent = link.closest('figure').querySelector('figcaption').textContent.trim();
+      count.textContent = `${index + 1} of ${links.length}`;
+      body.scrollTop = 0;
+    }
+
+    links.forEach((link, n) => link.addEventListener('click', e => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      opener = link;
+      show(n);
+      dlg.showModal();
+      closeBtn.focus();
+    }));
+
+    dlg.querySelectorAll('[data-lb-step]').forEach(btn =>
+      btn.addEventListener('click', () => show(index + Number(btn.dataset.lbStep))));
+    closeBtn.addEventListener('click', () => dlg.close());
+    // A click on the backdrop lands on the dialog element itself.
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(index + (e.key === 'ArrowLeft' ? -1 : 1));
+      } else if (e.key === 'Tab') {
+        // Keep focus inside the dialog.
+        const items = [...dlg.querySelectorAll('button')];
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!dlg.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    dlg.addEventListener('close', () => {
+      if (opener) opener.focus();
+      opener = null;
+    });
   })();
   </script>
 </body>
