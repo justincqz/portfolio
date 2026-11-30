@@ -1,28 +1,24 @@
 # Justin Chong — Portfolio
 
-A static personal portfolio for Justin Chong, a technical lead and product engineer working across backend platforms, AI/data systems, product delivery, and regulated production operations.
+Personal site for Justin Chong, a technical lead working across backend, platform and AI/data products.
 
 **Live site:** <https://justincqz.com/>
-**GitHub Pages source:** <https://justincqz.github.io/portfolio/>
 
-## What is included
+## Contents
 
-- **Systems architecture** — a confidentiality-safe clinical-AI delivery model.
-- **Product portfolio** — Metalynx Scatter, Kikan, and a Radiology Viewer direction.
-- **Kikan evidence gallery** — working interface screenshots covering the home dashboard, workstation logs, and an earlier dashboard iteration.
-- **Experience and capabilities** — concise evidence-led career and skills sections.
-- **Résumé** — `assets/Justin_Chong_CV.pdf`, linked from every résumé CTA.
-
-The site intentionally avoids client data, credentials, named customer endorsements, and proprietary implementation details. Kikan and the Radiology Viewer are described at the level supported by the available evidence; Kikan is not presented as proven production autonomy.
+- **Experience**: Aival, independent contract work, Emotech, Netcraft.
+- **Projects**: Metalynx Scatter (with a small interactive re-creation of its 3D view on synthetic data) and Kikan (activity-feed screenshot).
+- **Skills, education and contact**.
+- **Résumé**: `assets/Justin_Chong_CV.pdf`.
 
 ## Project structure
 
-- `index.html` — production entry point; standalone, no-build portfolio page
-- `assets/images/` — portrait and Kikan product screenshots
-- `assets/Justin_Chong_CV.pdf` — downloadable/viewable résumé
-- `planning/` — public design and information-architecture notes
-- `.github/workflows/pages.yml` — GitHub Pages deployment
-- `.nojekyll` — prevents Jekyll processing
+- `index.html`: the whole site. Static HTML, CSS and a small inline script; no build step.
+- `assets/fonts/`: self-hosted IBM Plex Sans and Mono (latin subset, SIL Open Font License; see `OFL.txt`).
+- `assets/images/`: portrait and Kikan screenshot.
+- `assets/favicon.svg`, `assets/apple-touch-icon.png`: icons.
+- `planning/`: early design and content notes.
+- `.github/workflows/pages.yml`: GitHub Pages deployment.
 
 ## Run locally
 
@@ -32,20 +28,11 @@ python3 -m http.server 4175 --bind 127.0.0.1
 
 Open <http://127.0.0.1:4175/>.
 
-## Deploy with GitHub Pages
+## Deploy
 
-The workflow deploys the repository root whenever `main` changes.
+The workflow deploys the repository root to GitHub Pages whenever `main` changes. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 
-1. Push the repository to GitHub.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main`, or run **Deploy static site to GitHub Pages** from the Actions tab.
+## Checks before publishing
 
-There is no framework or build step. GitHub Pages serves the root `index.html` and the files under `assets/` directly. Add a custom domain later in **Settings → Pages** when one is available.
-
-## Verification targets
-
-- Desktop: 1440 × 900
-- Tablet: 768 × 1024
-- Mobile: 390 × 844
-
-The page is designed for keyboard navigation, reduced motion, JavaScript-disabled fallback content, and a narrow mobile layout.
+- Layout at 1440 × 900 and 390 × 844.
+- Keyboard navigation, visible focus and reduced motion.
